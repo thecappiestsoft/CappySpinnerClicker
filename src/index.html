@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>CappySpinnerClicker: kapibara w spinnerze</title>
+    <meta
+      name="description"
+      content="Darmowa gra typu clicker z kapibarą w fidget spinnerze. Stukasz, zbierasz pomarańcze, kupujesz 26 budynków, zapraszasz przyjaciół nad staw i odblokowujesz stroje. Po polsku i po angielsku, na komputer i telefon."
+    />
+    <link rel="canonical" href="https://app.cappysoft.pl/CappySpinnerClicker/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="CappySpinnerClicker" />
+    <meta property="og:description" content="Clicker z kapibarą w fidget spinnerze. A clicker game with a capybara in a fidget spinner." />
+    <meta property="og:url" content="https://app.cappysoft.pl/CappySpinnerClicker/" />
+    <meta property="og:image" content="https://app.cappysoft.pl/CappySpinnerClicker/icon-512.png" />
+    <meta name="theme-color" content="#6b3d20" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" />
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/stage.css" />
+    <link rel="stylesheet" href="styles/panel.css" />
+    <link rel="stylesheet" href="styles/dialog.css" />
+    <link rel="stylesheet" href="styles/responsive.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <!-- defs svg/capybara.svg -->
+        <!-- defs svg/icons.svg -->
+        <!-- defs svg/skins.svg -->
+        <!-- defs svg/hats.svg -->
+        <!-- defs svg/friends.svg -->
+      </defs>
+    </svg>
+    <div id="app">
+      <header id="top">
+        <h1>CappySpinnerClicker</h1>
+        <p id="news"></p>
+        <button data-snd="sfx" data-en="Sounds">Dźwięki</button><button data-snd="mus" data-en="Music">Muzyka</button
+        ><button class="menub" data-en="Menu">Menu</button>
+      </header>
+      <main id="stage" data-era="0">
+        <!-- include svg/scene.svg -->
+        <div id="rays"></div>
+        <div id="count">
+          <div><strong id="bank">0</strong><span id="cps"></span><span id="lvl"><i></i><b></b></span></div>
+          <div id="chal" hidden><i></i><span></span></div>
+        </div>
+        <svg
+          id="spin"
+          viewBox="-285 -285 570 570"
+          tabindex="0"
+          role="button"
+          aria-label="Spinner z kapibarą. Stukaj lub naciskaj spację."
+          data-en-label="Spinner with a capybara. Tap it or press space."
+        >
+          <circle
+            id="focus"
+            r="272"
+            fill="none"
+            stroke="#fff"
+            stroke-width="5"
+            stroke-dasharray="4 12"
+            stroke-linecap="round"
+          />
+          <g id="grab">
+            <circle r="262" fill="#000" opacity="0" />
+            <g transform="translate(9 17)" opacity=".3">
+              <use id="shade" href="#shape" fill="#02191c" stroke="#02191c" />
+            </g>
+            <g id="blur" opacity="0" fill="none"></g>
+            <g id="rot">
+              <use href="#shape" class="fa" />
+              <g transform="scale(.975)"><use href="#shape" class="fb" /></g>
+              <g id="lobes"></g>
+            </g>
+            <circle r="112" class="fa" />
+            <circle r="106" fill="#a8e6da" />
+            <g clip-path="url(#port)">
+              <path d="M-110 34H110V110H-110z" fill="#2aa39b" />
+              <path
+                d="M-110 34H110M-96 50h22M66 48h26M-8 62h22"
+                stroke="#7fd6c6"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <use href="#wave" />
+              <g id="capy">
+                <g transform="translate(-14 10) scale(.87)">
+                  <use href="#head" />
+                  <g id="eyes"><use href="#calm" /></g>
+                  <g id="acc"></g>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(-14 10) scale(.87)"><g id="hat"></g></g>
+          </g>
+        </svg>
+        <div id="hint" hidden></div>
+        <div id="pals" aria-hidden="true"></div>
+        <div id="gauge">
+          <div class="bars">
+            <div class="bar" id="tempo"><i></i><span></span></div>
+            <div class="bar" id="zen"><i></i><span></span></div>
+          </div>
+          <button id="fever" data-en="Frenzy">Kapiszał</button>
+        </div>
+        <div id="village" aria-hidden="true"></div>
+        <div id="buffs"></div>
+        <div id="toasts" role="status"></div>
+        <canvas id="fx"></canvas>
+        <button id="gold" hidden aria-label="Złap złotą pomarańczę" data-en-label="Catch the golden orange">
+          <svg viewBox="0 0 48 48"><use href="#i-gold" /></svg>
+        </button>
+        <button class="menub" id="menuT" aria-label="Menu"><i></i><i></i><i></i></button>
+      </main>
+      <aside id="panel">
+        <div id="tabs" role="tablist"></div>
+        <div id="body">
+          <section id="p-shop" role="tabpanel">
+            <div class="amt" id="amt" role="group" aria-label="Ile kupić" data-en-label="How many to buy"></div>
+            <div id="list" class="pg cards"></div>
+          </section>
+          <section id="p-ups" role="tabpanel" hidden>
+            <div class="amt"><button class="pill go" id="buyall" data-en="Buy all I can afford">Kup wszystko, na co stać</button><b id="uinfo"></b></div>
+            <div id="ulist" class="pg"></div>
+          </section>
+          <section id="p-quests" role="tabpanel" hidden>
+            <p class="note" id="qinfo"></p>
+            <div id="qlist" class="pg"></div>
+          </section>
+          <section id="p-bath" role="tabpanel" hidden>
+            <div class="sub" id="sub-bath" role="tablist"></div>
+            <div class="v" id="v-bathe" role="tabpanel">
+              <div class="big">
+                <strong id="yzg">+0</strong><span data-en="yuzu for a bath">yuzu za kąpiel</span
+                ><button id="bathgo" data-en="Take a bath">Weź kąpiel</button>
+              </div>
+              <p class="note" id="yzn"></p>
+              <p class="note" id="yzh"></p>
+            </div>
+            <div class="v" id="v-yuzu" role="tabpanel" hidden>
+              <p class="note" id="ynote"></p>
+              <div id="ylist" class="pg"></div>
+            </div>
+            <div class="v" id="v-stars" role="tabpanel" hidden>
+              <button class="pill trip" id="tripgo"></button>
+              <p class="note" id="snote"></p>
+              <div id="slist" class="pg"></div>
+            </div>
+            <div class="v" id="v-chals" role="tabpanel" hidden>
+              <p class="note" id="cnote"></p>
+              <div id="clist" class="pg"></div>
+            </div>
+          </section>
+          <section id="p-crew" role="tabpanel" hidden>
+            <p class="note purse"><svg class="tic" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-shell" /></svg><b id="fnote"></b
+              ><span data-en="from quests and golden oranges">z zadań i złotych pomarańczy</span></p>
+            <div id="flist" class="pg"></div>
+          </section>
+          <section id="p-look" role="tabpanel" hidden>
+            <div class="sub seven" id="sub-look" role="tablist"></div>
+            <div class="v" id="v-look" role="tabpanel">
+              <p class="note purse"><b id="lname"></b><span id="lsh"></span></p>
+              <div class="grid pg" id="cos"></div>
+            </div>
+          </section>
+          <section id="p-more" role="tabpanel" hidden>
+            <div class="sub" id="sub-more" role="tablist"></div>
+            <div class="v" id="v-medals" role="tabpanel">
+              <p class="note" id="mh"></p>
+              <div class="medal pg" id="medals"></div>
+            </div>
+            <div class="v" id="v-stats" role="tabpanel" hidden><dl id="stats"></dl></div>
+          </section>
+        </div>
+        <div id="pager" hidden>
+          <button id="pgP" aria-label="Poprzednia strona" data-en-label="Previous page">‹</button><span id="pgT"></span
+          ><button id="pgN" aria-label="Następna strona" data-en-label="Next page">›</button>
+        </div>
+        <footer id="foot">© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a></footer>
+      </aside>
+    </div>
+    <div id="wash" aria-hidden="true"></div>
+    <dialog id="menu" aria-labelledby="menuH">
+      <div class="mtop"><h2 id="menuH">CappySpinnerClicker</h2>
+        <button id="menuX" aria-label="Zamknij" data-en-label="Close">✕</button></div>
+      <div class="amt">
+        <button data-snd="sfx" data-en="Sounds">Dźwięki</button><button data-snd="mus" data-en="Music">Muzyka</button>
+      </div>
+      <div class="amt">
+        <button data-lang="pl" lang="pl">Polski</button><button data-lang="en" lang="en">English</button
+        ><button class="plain" id="how" data-en="How to play">Jak grać?</button>
+      </div>
+      <button class="pill go" id="inst" hidden data-en="Add to home screen">Dodaj do ekranu głównego</button>
+      <h3 data-en="Saved game">Zapis gry</h3>
+      <p class="note" id="mnote" role="status" data-en="The game saves itself in this browser. The code moves it to another device.">Gra zapisuje się sama w tej przeglądarce. Kod przenosi ją na inne urządzenie.</p>
+      <textarea id="code" aria-label="Kod zapisu" data-en-label="Save code" placeholder="Wklej tu kod zapisu" spellcheck="false"></textarea>
+      <div class="amt">
+        <button class="plain" id="exp" data-en="Copy code">Skopiuj kod</button><button class="plain" id="imp" data-en="Load code">Wczytaj kod</button>
+      </div>
+      <button class="pill warn" id="wipe" data-en="Start from zero">Zacznij od zera</button>
+      <p class="about">© 2026 <a href="https://cappysoft.pl" target="_blank" rel="noopener">CappySoft.pl</a> <a href="https://github.com/thecappiestsoft/CappySpinnerClicker" target="_blank" rel="noopener" data-en="Source code">Kod źródłowy</a></p>
+    </dialog>
+    <dialog id="dlg" aria-labelledby="dlgT">
+      <svg viewBox="-100 -120 230 205" aria-hidden="true">
+        <use href="#head" />
+        <use href="#bliss" />
+        <use href="#h-orange" />
+      </svg>
+      <h2 id="dlgT"></h2>
+      <p id="dlgP"></p>
+      <div class="amt">
+        <button class="pill" id="dlgN" data-en="Not yet">Jeszcze nie</button><button class="pill go" id="dlgY"></button>
+      </div>
+    </dialog>
+    <script src="scripts/data/lang.js"></script>
+    <script src="scripts/data/format.js"></script>
+    <script src="scripts/data/buildings.js"></script>
+    <script src="scripts/data/upgrades.js"></script>
+    <script src="scripts/data/yuzu.js"></script>
+    <script src="scripts/data/meta.js"></script>
+    <script src="scripts/data/quests.js"></script>
+    <script src="scripts/data/cosmetics.js"></script>
+    <script src="scripts/data/achievements.js"></script>
+    <script src="scripts/data/news.js"></script>
+    <script src="scripts/core/audio.js"></script>
+    <script src="scripts/core/state.js"></script>
+    <script src="scripts/core/economy.js"></script>
+    <script src="scripts/core/actions.js"></script>
+    <script src="scripts/view/messages.js"></script>
+    <script src="scripts/view/effects.js"></script>
+    <script src="scripts/view/spinner.js"></script>
+    <script src="scripts/view/panel.js"></script>
+    <script src="scripts/view/menu.js"></script>
+    <script src="scripts/view/hud.js"></script>
+    <script src="scripts/app/loop.js"></script>
+    <script src="scripts/app/input.js"></script>
+    <script src="scripts/app/main.js"></script>
+  </body>
+</html>
