@@ -19,6 +19,9 @@ const parts = {
     await t.ev('document.activeElement.blur()');
     await t.key(' ', 'Space', 32);
     ok((await t.ev('S.st.taps')) === 21, 'spacja też stuka');
+    // przed zakupem widać, co się kupuje
+    ok(await t.ev(`(()=>{S.fr={};openTab('crew');const l=[...document.querySelectorAll('#flist .item')];return l.length===FR.length&&l.every(e=>e.querySelector('svg').getBoundingClientRect().width>30&&e.querySelector('b').getBoundingClientRect().height<30)})()`), 'niezaproszone zwierzaki mają obrazek i zwykły kafelek');
+    ok(await t.ev(`CATS.every(c=>{sub.look=c.k;openTab('look');return [...document.querySelectorAll('#cos button')].every(b=>{const g=b.querySelector('svg,.mini');return g.getBoundingClientRect().width>30&&getComputedStyle(g).filter==='none'})})`), 'w szafie widać wygląd każdej rzeczy');
     await t.ev(RICH);
     await t.ev(`openTab('ups')`);
     await hit('#buyall');

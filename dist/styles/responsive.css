@@ -364,7 +364,7 @@
   }
 }
 @media (max-width: 650px) and (orientation: portrait) {
-  #app[data-open='1'] #tempo {
+  #app[data-open='1'] :is(#tempo, #hint) {
     display: none;
   }
   #app[data-open='1'] #fever {
