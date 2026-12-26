@@ -50,7 +50,11 @@ const parts = {
   async postep(b, ok) {
     const t = await b.tab(1280, 720);
     const hit = async (q) => t.click(...(await t.ev(center(q))));
-    const yes = async () => { await wait(350); await hit('#dlgY'); };
+    // czeka, aż okienko się otworzy i skończy animację, także na wolnym komputerze
+    const yes = async () => {
+      for (let i = 0; i < 100 && !(await t.ev(`$('dlg').open&&!$('dlg').getAnimations().some(a=>a.playState==='running')`)); i++) await wait(50);
+      await hit('#dlgY');
+    };
     await t.ev(RICH);
     await t.ev(`S.voy=1e17;S.yz=0;dirty=true;openTab('crew')`);
     await t.ev(`document.querySelector('#p-crew [data-f="'+FR[9].id+'"]').click()`);

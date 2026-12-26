@@ -1,5 +1,7 @@
 # CappySpinnerClicker
 
+🌐 **Opis, zrzuty ekranu i wskazówki dla nauczycieli:** [CappySpinnerClicker na CappySoft.pl](https://cappysoft.pl/2026/12/26/cappyspinnerclicker/)
+
 Gra typu clicker z kapibarą w fidget spinnerze, po polsku i angielsku. Czysty HTML, CSS i JavaScript, bez frameworków i bez zależności npm.
 
 🎮 **Zagraj:** https://app.cappysoft.pl/CappySpinnerClicker/ (komputer, tablet, telefon; można dodać do ekranu głównego, potem działa też bez internetu)
