@@ -495,7 +495,7 @@ function uiCrew(full) {
       top = l >= FMAX;
     return row(
       `data-f="${f.id}"`,
-      `<svg class="ic fr ${l ? '' : 'off'}" viewBox="-6 -6 112 112" aria-hidden="true"><use href="#fr-${f.id}"/></svg>`,
+      `<svg class="ic fr" viewBox="-6 -6 112 112" aria-hidden="true"><use href="#fr-${f.id}"/></svg>`,
       f.name,
       f.desc + (l ? '' : L(' na poziom', ' per level')),
       `<span class="pips" role="img" aria-label="${L('Poziom', 'Level')} ${l}/${FMAX}">${[...Array(FMAX)].map((_, i) => `<i class="${i < l ? 'on' : ''}"></i>`).join('')}</span>${top ? L('Komplet', 'Complete') : (l ? L('Rozwiń: ', 'Level up: ') : L('Zaproś: ', 'Invite: ')) + c}`,
