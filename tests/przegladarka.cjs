@@ -147,7 +147,7 @@ const parts = {
       const bad = await t.ev(`(()=>{const out=[];$('toasts').innerHTML='';document.head.insertAdjacentHTML('beforeend','<style>*,*::before,*::after{animation:none!important;transition:none!important}</style>');
         const look=(name)=>{const d=document.documentElement;if(d.scrollWidth>innerWidth||d.scrollHeight>innerHeight)out.push(name+' strona się przewija');
           const vis=e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
-          for(const e of document.querySelectorAll('button,a'))if(vis(e)&&!e.closest('#gold')){const r=e.getBoundingClientRect();
+          for(const e of document.querySelectorAll('button,a'))if(vis(e)&&!e.closest('#gold')&&!e.matches('.a11y-skok')){const r=e.getBoundingClientRect();
             if(e.id==='gold')continue;const inBody=e.closest('#body');
             if(${phone}&&(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1))out.push(name+' poza ekranem '+(e.id||e.textContent.slice(0,20)));
             if(${phone}&&(r.height<43.5||r.width<43.5))out.push(name+' małe '+(e.id||e.dataset.s||e.textContent.slice(0,20))+' '+Math.round(r.width)+'x'+Math.round(r.height));
