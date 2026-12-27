@@ -1,7 +1,7 @@
 # Dostępność: CappySpinnerClicker
 
 Cel: WCAG 2.2, poziom AA. Wzorzec: cappy-a11y v1.
-Ostatni przegląd: 2026-12-27 (axe-core w Chrome, klawiatura sprawdzona skryptem, szerokość 320 px czyli powiększenie 400%, czytanie kodu).
+Ostatni przegląd: 2026-12-27 (axe-core w Chrome, skrypt przechodzący ekran startowy klawiszem Tab, szerokość 320 px czyli powiększenie 400%).
 
 Czytnik ekranu (NVDA) i test ręczny: jeszcze nie wykonane.
 
@@ -9,17 +9,16 @@ Błędy WCAG w axe przed i po poprawkach: 26 → 0. Liczone łącznie na 32 ekra
 
 ## Spełnione
 
-- [x] Link „Przejdź do treści”, główny obszar strony, nagłówek i nazwa ekranu w tytule karty (1.3.1, 2.4.1, 2.4.2)
+- [x] Jest link „Przejdź do treści” (2.4.1), główny obszar strony, nagłówek główny (1.3.1)
 - [x] Język strony zmienia się razem z PL/EN (3.1.1)
-- [x] Okna mają nazwę, zatrzymują w sobie fokus, zamyka je Esc, a fokus wraca na przycisk (2.1.2, 2.4.3, 4.1.2)
-- [x] Pola, listy i przyciski mają nazwy, a wybrane przyciski mają stan (1.3.1, 4.1.2)
-- [x] Kontrast tekstu co najmniej 4,5 : 1 na sprawdzonych ekranach (1.4.3)
-- [x] Komunikaty są ogłaszane czytnikowi (4.1.3)
+- [x] Klawisz Tab na ekranie startowym przechodzi przez 22 elementów i wraca na początek. Każdy ma nazwę (2.1.1, 2.1.2, 4.1.2)
+- [x] Sprawdzone okno ma nazwę, przejmuje fokus, zamyka się klawiszem Esc, oddaje fokus przyciskowi (2.4.3, 4.1.2)
 - [x] Napis „Kapiszał” ma czytelny kontrast
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
+- [ ] Klawiatura na dalszych ekranach: skrypt sprawdził tylko ekran startowy i jedno okno.
 
 ## Zgłaszanie problemów
 
