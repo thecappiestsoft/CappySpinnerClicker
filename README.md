@@ -105,3 +105,7 @@ git subtree push --prefix dist origin gh-pages
 ## Licencja
 
 [MIT](LICENSE) © 2026 [CappySoft.pl](https://cappysoft.pl). Gra powstała z pomocą sztucznej inteligencji.
+
+## Dostępność
+
+Stan dostępności (WCAG 2.2 AA) opisuje [DOSTEPNOSC.md](DOSTEPNOSC.md).
