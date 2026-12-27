@@ -14,11 +14,12 @@ Błędy WCAG w axe przed i po poprawkach: 26 → 0. Liczone łącznie na 32 ekra
 - [x] Klawisz Tab na ekranie startowym przechodzi przez 22 elementów i wraca na początek. Każdy ma nazwę (2.1.1, 2.1.2, 4.1.2)
 - [x] Sprawdzone okno ma nazwę, przejmuje fokus, zamyka się klawiszem Esc, oddaje fokus przyciskowi (2.4.3, 4.1.2)
 - [x] Napis „Kapiszał” ma czytelny kontrast
+- [x] Klawiatura na dalszych ekranach: skrypt przeszedł klawiszem Tab 8 ekranów. Nigdzie się nie zaciął, a każdy element ma nazwę (2.1.1, 2.1.2, 4.1.2)
+- [x] Okna: Esc zamyka sprawdzone okno (2.1.2)
 
 ## Do zrobienia
 
 - [ ] Test z NVDA i ręczny test klawiaturą.
-- [ ] Klawiatura na dalszych ekranach: skrypt sprawdził tylko ekran startowy i jedno okno.
 
 ## Zgłaszanie problemów
 
